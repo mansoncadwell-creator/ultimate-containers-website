@@ -28,6 +28,4 @@ app.use((req,res,next)=>{const blocked=['/config/','/scripts/','/routes/','/midd
 app.use(express.static(__dirname,{extensions:['html'],index:'index.html',dotfiles:'deny'}));
 app.use((req,res)=>res.status(404).send('Page not found.'));
 app.use((err,req,res,next)=>{console.error(err);res.status(500).json({success:false,message:'An unexpected server error occurred.'});});
-app.listen(PORT,process.env.HOST||'127.0.0.1',()=>console.log(`Ultimate Containers Inc. is running at http://localhost:${PORT}`));
-
-
+app.listen(PORT, '0.0.0.0', () => console.log(`Ultimate Containers Inc. is running on port ${PORT}`));
