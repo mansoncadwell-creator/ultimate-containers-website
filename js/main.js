@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const required = ['full_name', 'email', 'container_type', 'quantity', 'delivery_city', 'delivery_country', 'privacy_consent'];
+    const required = ['full_name', 'email', 'telephone', 'container_type', 'quantity', 'delivery_city', 'delivery_country', 'privacy_consent'];
     let valid = true;
     required.forEach((name) => {
       const field = form.elements.namedItem(name);

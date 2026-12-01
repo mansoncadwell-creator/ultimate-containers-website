@@ -4,12 +4,12 @@ const bcrypt=require('bcryptjs');
 const db=require('../config/database');
 const {verifyCsrf,requireAdmin}=require('../middleware/security');
 const router=express.Router();
-const ADMIN=(process.env.ADMIN_EMAIL||'williamsjames9295@gmail.com').toLowerCase();
+const ADMIN=String(process.env.ADMIN_EMAIL||'').trim().toLowerCase();
 const loginLimiter=rateLimit({windowMs:15*60*1000,limit:8,standardHeaders:true,legacyHeaders:false,message:{success:false,message:'Too many sign-in attempts. Wait 15 minutes and try again.'}});
 router.get('/me',requireAdmin,(req,res)=>res.json({email:req.session.adminEmail}));
 router.post('/login',loginLimiter,verifyCsrf,async(req,res)=>{
  const email=String(req.body.email||'').trim().toLowerCase(), password=String(req.body.password||'');
- const row=db.prepare('SELECT id,email,password_hash FROM admins WHERE email=? AND email=?').get(email,ADMIN);
+ const row=db.prepare('SELECT id,email,password_hash FROM admins WHERE email=?').get(email);
  if(!row || !(await bcrypt.compare(password,row.password_hash))) return res.status(401).json({success:false,message:'Sign-in failed. Check your details.'});
  await new Promise((resolve,reject)=>req.session.regenerate(err=>err?reject(err):resolve()));
  req.session.adminId=row.id;req.session.adminEmail=row.email;req.session.csrfToken=require('node:crypto').randomBytes(32).toString('hex');

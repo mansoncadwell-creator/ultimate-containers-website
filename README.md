@@ -19,7 +19,7 @@ No XAMPP installation is required. SQLite is used for the local database and is 
 4. Create your local environment file:
    - Windows PowerShell: `Copy-Item .env.example .env`
    - Command Prompt: `copy .env.example .env`
-5. Open `.env`. Set `SESSION_SECRET` to a long random string of at least 32 characters. Set `ADMIN_INITIAL_PASSWORD` to a unique password of at least 14 characters. Do not send this password to anyone.
+5. Open `.env`. Set `SESSION_SECRET` to a random value of at least 32 characters, choose your private `ADMIN_EMAIL`, and set `ADMIN_INITIAL_PASSWORD` to a unique password of at least 14 characters. Do not send these values to anyone. The server binds to `127.0.0.1` by default for local-only access.
 6. Create the private administrator account:
    ```bash
    npm run admin:create
@@ -34,6 +34,12 @@ No XAMPP installation is required. SQLite is used for the local database and is 
 
 For development with automatic server restart, use `npm run dev`.
 
+## Production SEO setup
+
+No production domain was included with the project, so the package does not ship fake canonical URLs or a placeholder sitemap. After choosing the real HTTPS domain, run `npm run seo:configure -- https://your-real-domain.com` from the project folder. This writes page canonical and social URLs, `sitemap.xml`, and the sitemap entry in `robots.txt`.
+
+For a reverse proxy, configure `HOST=0.0.0.0` and set `TRUST_PROXY=1` only when exactly one trusted proxy sits in front of the Node.js server. Keep the admin email and session secret private.
+
 ## Features
 - Quotation form: `POST /api/quotations`; requests are saved before notification attempts.
 - Optional SMTP email notification via Nodemailer. If SMTP is not configured or delivery fails, the enquiry remains saved in the dashboard.
@@ -41,6 +47,7 @@ For development with automatic server restart, use `npm run dev`.
 - Public review feed: `GET /api/reviews`; only approved reviews with separate display consent are returned.
 - Unified admin workspace: `/admin/`; quotation status management, review moderation, search/filter, audit history and confirmed permanent deletion.
 - Session-backed CSRF protection, HTTP security headers, request size limits, input validation, rate limiting, password hashing and SQLite-backed sessions.
+- Optional first-party analytics and the tawk.to live-chat widget load only after the visitor opts in to each category.
 
 ## Optional email configuration
 Set these in `.env` using details from an SMTP provider you control:

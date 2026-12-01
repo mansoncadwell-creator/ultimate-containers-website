@@ -44,9 +44,19 @@
   }
 
   trackPage();
-  document.addEventListener('click', event => { if (event.target.closest('#cookie-accept, #cookie-save')) trackPage(); });
+  window.addEventListener('uci:cookie-preferences-updated', event => {
+    if (event.detail?.analytics === true) trackPage();
+    else {
+      try { localStorage.removeItem(VISITOR_KEY); sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+    }
+  });
   window.addEventListener('storage', event => {
-    if (event.key === KEY && event.newValue) trackPage();
+    if (event.key !== KEY) return;
+    if (event.newValue) {
+      try { if (JSON.parse(event.newValue).analytics === true) trackPage(); else { localStorage.removeItem(VISITOR_KEY); sessionStorage.removeItem(SESSION_KEY); } } catch (_) {}
+    } else {
+      try { localStorage.removeItem(VISITOR_KEY); sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+    }
   });
 })();
 

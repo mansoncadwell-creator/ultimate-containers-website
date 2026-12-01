@@ -1,20 +1,20 @@
-# Node.js Build Verification Report
+# Website Test Report
 
-## Verified during package preparation
-- Original uploaded ZIP integrity passed (`testzip` returned no corrupt entries).
-- Public HTML/CSS/images were retained; quotation and review frontend calls now target the Express API.
-- Legacy PHP endpoints and PHP admin pages were removed from the runnable project.
-- Express API, SQLite database bootstrap, SQLite session store, administrator provisioning script and unified admin UI were added.
-- All JavaScript files pass Node's `node --check` syntax validation.
-- SQLite schema executes successfully using Node’s built-in `node:sqlite`; basic quotation/review inserts and the dashboard-style named-parameter query succeed.
-- Removed `better-sqlite3`, so installation no longer requires a native addon build or Python/C++ build tools.
-- No pre-populated database, `.env` secrets or administrator password is included.
+## Automated and local checks passed
 
-## Not verified in this environment
-- `npm install` could not complete because this environment could not resolve `registry.npmjs.org` (DNS/network error). Consequently, the app could not be started here and live HTTP/browser end-to-end testing could not be completed.
-- Express runtime, session persistence, admin login, dashboard actions and browser form submissions still require local acceptance testing after dependencies install.
-- SMTP delivery requires valid SMTP credentials and has not been tested.
-- Hosting, HTTPS, external access, production backups and production security review are outside this local package task.
+- Node syntax checks passed for all project JavaScript files.
+- All 13 public HTML pages have a title, valid local page and asset references, working section links, and image alt text. No placeholder production-domain URLs remain.
+- Local HTTP checks passed for all 13 pages, `/api/health`, security headers, and blocking access to `.env` and `/data` paths.
+- Quotation flow: missing required phone was rejected; a valid test enquiry was saved to the temporary database.
+- Review flow: both test reviews were accepted privately; a review without display consent could not be approved; only the approved review with separate display consent appeared publicly.
+- Administrator flow: login, dashboard access, quotation status update, and logout passed. A test-only CSRF token was used. The admin interface JavaScript passed syntax validation, and malformed review glyphs were corrected.
+- Database integrity check passed with one test admin, one test quotation, two test reviews, and audit records in the isolated test database.
+- SEO configurator was run twice against a temporary test copy. Each page retained exactly one canonical and social URL set; the generated sitemap contained 13 page URLs and `robots.txt` pointed to it.
+- Browser checks covered all 13 pages at 390 px mobile and 1280 px desktop widths. No horizontal overflow or broken images were found. The mobile navigation toggle and quote form's required-phone validation were also checked. Browser console showed no errors.
 
-## Required local acceptance test
-Follow `README.md`, run `npm install`, provision the administrator, start the server, and complete the items in `LAUNCH-CHECKLIST.md`. If an installation or runtime error appears, share the exact error text (never passwords or `.env` contents) so it can be corrected.
+## Test limits
+
+- All form submissions used temporary test identities and an isolated SQLite database. No email was sent and no production records were accessed.
+- Consent preferences and chat-widget gating were also exercised with isolated script simulations. The tawk.to network was not contacted during testing. The `npm install` step was not rerun; the archive's bundled dependencies were used for local execution. SMTP delivery and production hosting, HTTPS, reverse proxy, backup/restore, and physical-device testing remain unverified.
+- The domain configurator was tested with a reserved `.test` host in a temporary copy; it was not run against the deliverable because the production domain was not supplied.
+- Policy text remains a company draft and has not been certified for any particular jurisdiction.

@@ -7,7 +7,7 @@ const path=require('node:path');
 const fs=require('node:fs');
 require('./config/database');
 const app=express();
-app.set('trust proxy', 1);
+app.set('trust proxy', process.env.TRUST_PROXY === '1' ? 1 : false);
 const PORT=Number(process.env.PORT||3000);
 if(!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length<32){console.error('SESSION_SECRET is missing or shorter than 32 characters. Copy .env.example to .env and set a long random secret.');process.exit(1);}
 app.disable('x-powered-by');
@@ -28,6 +28,6 @@ app.use((req,res,next)=>{const blocked=['/config/','/scripts/','/routes/','/midd
 app.use(express.static(__dirname,{extensions:['html'],index:'index.html',dotfiles:'deny'}));
 app.use((req,res)=>res.status(404).send('Page not found.'));
 app.use((err,req,res,next)=>{console.error(err);res.status(500).json({success:false,message:'An unexpected server error occurred.'});});
-app.listen(PORT,'0.0.0.0',()=>console.log(`Ultimate Containers Inc. is running at http://localhost:${PORT}`));
+app.listen(PORT,process.env.HOST||'127.0.0.1',()=>console.log(`Ultimate Containers Inc. is running at http://localhost:${PORT}`));
 
 

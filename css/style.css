@@ -575,12 +575,13 @@ p {
 /* ========== CONTACT / FORM ========== */
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: 2.5rem;
   align-items: start;
 }
 
 .contact-info {
+  min-width:0;
   background: var(--navy);
   color: white;
   padding: 2rem;
@@ -593,7 +594,7 @@ p {
 }
 
 .contact-info p {
-  color: rgba(90, 92, 1, 0.85);
+  color: rgba(255, 255, 255, 0.85);
   margin-bottom: 0.5rem;
 }
 
@@ -631,8 +632,11 @@ p {
 .contact-detail a:hover {
   text-decoration: underline;
 }
+.contact-detail a { overflow-wrap:anywhere; }
+.contact-actions { display:flex; flex-wrap:wrap; gap:.65rem; margin:1.25rem 0 0; }
 
 .form-card {
+  min-width:0;
   background: rgb(240, 237, 237);
   padding: 2rem;
   border-radius: 12px;
@@ -1173,3 +1177,25 @@ img { max-width:100%; }
 /* Footer admin access */
 .admin-footer-link { display:inline-block; margin-top:12px; font-size:12px; color:#8b98a7; text-decoration:none; opacity:0.65; transition:opacity 0.2s ease, color 0.2s ease; }
 .admin-footer-link:hover { opacity:1; color:#ffffff; text-decoration:underline; }
+
+
+/* Company photography slots: replace with the company's own approved photographs. */
+.company-photo-placeholder { min-height:230px; padding:1.25rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6rem; text-align:center; color:#0b1f3a; background:linear-gradient(135deg,#f4f7fb,#e6edf5); border:2px dashed #7b91aa; }
+.company-photo-placeholder span { color:#526174; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.company-photo-placeholder strong { max-width:26ch; font-size:1.05rem; }
+.img-rounded .company-photo-placeholder { min-height:320px; height:100%; border-radius:14px; }
+.media-feature-image .company-photo-placeholder { min-height:320px; height:100%; }
+@media(max-width:760px) { .photo-showcase-card .company-photo-placeholder { min-height:220px; } .media-feature-image .company-photo-placeholder { min-height:240px; } }
+.contact-info .configuration-note { color:var(--navy); }
+
+
+/* Floating SMS contact button */
+.floating-sms-button { position:fixed; z-index:9998; right:clamp(16px,2.2vw,28px); bottom:calc(env(safe-area-inset-bottom, 0px) + 18px); display:grid; place-items:center; width:54px; height:54px; border:1px solid rgba(255,255,255,.24); border-radius:50%; color:#fff; background:#0a84ff; box-shadow:0 8px 24px rgba(10,132,255,.34),0 2px 8px rgba(11,31,58,.18); text-decoration:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease; }
+.floating-sms-button:hover { color:#fff; background:#0878ec; box-shadow:0 11px 28px rgba(10,132,255,.4),0 3px 10px rgba(11,31,58,.2); transform:translateY(-2px); }
+.floating-sms-button:active { transform:scale(.94); box-shadow:0 4px 12px rgba(10,132,255,.3); }
+.floating-sms-button:focus-visible { outline:3px solid #0b1f3a; outline-offset:3px; }
+.floating-sms-button svg { display:block; width:25px; height:25px; overflow:visible; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.floating-sms-button svg path:last-child { stroke-width:2.4; }
+body.cookie-banner-visible .floating-sms-button { bottom:calc(var(--cookie-banner-offset, 0px) + env(safe-area-inset-bottom, 0px)); }
+@media(max-width:760px) { .floating-sms-button { right:16px; bottom:calc(env(safe-area-inset-bottom, 0px) + 16px); width:50px; height:50px; } .floating-sms-button svg { width:23px; height:23px; } }
+@media(prefers-reduced-motion:reduce) { .floating-sms-button { transition:none; } }

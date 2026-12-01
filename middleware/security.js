@@ -13,7 +13,7 @@ function verifyCsrf(req, res, next) {
   next();
 }
 function requireAdmin(req, res, next) {
-  if (!req.session?.adminId || req.session.adminEmail !== (process.env.ADMIN_EMAIL || 'williamsjames9295@gmail.com').toLowerCase()) {
+  if (!req.session?.adminId || req.session.adminEmail !== String(process.env.ADMIN_EMAIL || '').trim().toLowerCase()) {
     return res.status(401).json({ success:false, message:'Administrator sign-in required.' });
   }
   next();

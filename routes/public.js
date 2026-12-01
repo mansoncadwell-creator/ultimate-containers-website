@@ -19,7 +19,7 @@ const type=clean(b.container_type,80);
 const qty=Number(b.quantity);
 const city=clean(b.delivery_city,100);
 const country=clean(b.delivery_country,100);
-  if(!name || !emailOk(email) || !type || !Number.isInteger(qty) || qty<1 || qty>9999 || !city || !country || b.privacy_consent!=='1') return res.status(422).json({success:false,message:'Please complete all required fields and accept the privacy notice.'});
+  if(!name || !emailOk(email) || phone.length<7 || !/^[+()\d .-]+$/.test(phone) || !type || !Number.isInteger(qty) || qty<1 || qty>9999 || !city || !country || b.privacy_consent!=='1') return res.status(422).json({success:false,message:'Please complete all required fields and accept the privacy notice.'});
   const info={name,email,phone,type,size:clean(b.preferred_size,60),qty,condition:clean(b.condition,40),city,country,timeframe:clean(b.timeframe,80),details:clean(b.additional_info,2000)};
   try {
     const result = db.prepare(`
