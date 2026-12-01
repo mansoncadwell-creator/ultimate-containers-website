@@ -8,7 +8,7 @@ try { parsed = new URL(raw); } catch { console.error('Usage: npm run seo:configu
 if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.pathname !== '/' || parsed.search || parsed.hash) { console.error('Provide the production HTTPS origin only, for example https://www.example.com'); process.exit(1); }
 const origin = parsed.origin;
 const pages = ['index.html','about.html','containers.html','how-we-work.html','why-choose-us.html','faq.html','contact.html','reviews.html','cookie-policy.html','privacy-policy.html','terms-and-conditions.html','shipping-policy.html','returns-cancellation-policy.html'];
-const socialImage = origin + '/assets/images/hero/ultimate-containers-hero.jpeg';
+const socialImage = origin + '/assets/images/hero/hero-containers-port.jpg';
 for (const page of pages) {
   const file = path.join(root, page); let html = fs.readFileSync(file, 'utf8');
   const pageUrl = origin + (page === 'index.html' ? '/' : '/' + page);

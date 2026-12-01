@@ -4,6 +4,7 @@ const nodemailer = require('nodemailer');
 const db = require('../config/database');
 const { verifyCsrf } = require('../middleware/security');
 const router = express.Router();
+const companyEmail = process.env.MAIL_TO || require('../config/site.json').email;
 const quoteLimiter = rateLimit({ windowMs: 60*60*1000, limit: 5, standardHeaders: true, legacyHeaders: false, message:{success:false,message:'Too many quotation submissions. Please try again later.'} });
 const reviewLimiter = rateLimit({ windowMs: 60*60*1000, limit: 3, standardHeaders: true, legacyHeaders: false, message:{success:false,message:'Too many review submissions. Please try again later.'} });
 const clean = (v, max=2000) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').trim().slice(0,max);
@@ -53,9 +54,9 @@ const country=clean(b.delivery_country,100);
   )
 `).run(info);
     let notified=false;
-    if(process.env.SMTP_HOST && process.env.MAIL_FROM && process.env.MAIL_TO){
+    if(process.env.SMTP_HOST && process.env.MAIL_FROM && companyEmail){
       const port=Number(process.env.SMTP_PORT||587); const transporter=nodemailer.createTransport({host:process.env.SMTP_HOST,port,secure:String(process.env.SMTP_SECURE)==='true',auth:process.env.SMTP_USER?{user:process.env.SMTP_USER,pass:process.env.SMTP_PASSWORD}:undefined});
-      try { await transporter.sendMail({from:process.env.MAIL_FROM,to:process.env.MAIL_TO,replyTo:email,subject:`New website quotation #${result.lastInsertRowid}`,text:`New quotation received\n\nName: ${name}\nEmail: ${email}\nType: ${type}\nSize: ${info.size||'Not specified'}\nQuantity: ${qty}\nCondition: ${info.condition||'Not specified'}\nDelivery: ${city}, ${country}\nTimeframe: ${info.timeframe||'Not specified'}\nDetails: ${info.details||'None'}\n\nView it in the admin dashboard.`}); notified=true; } catch(e) { console.error('SMTP notification failed:',e.message); }
+      try { await transporter.sendMail({from:process.env.MAIL_FROM,to:companyEmail,replyTo:email,subject:`New website quotation #${result.lastInsertRowid}`,text:`New quotation received\n\nName: ${name}\nEmail: ${email}\nType: ${type}\nSize: ${info.size||'Not specified'}\nQuantity: ${qty}\nCondition: ${info.condition||'Not specified'}\nDelivery: ${city}, ${country}\nTimeframe: ${info.timeframe||'Not specified'}\nDetails: ${info.details||'None'}\n\nView it in the admin dashboard.`}); notified=true; } catch(e) { console.error('SMTP notification failed:',e.message); }
     }
     req.session.csrfToken = require('node:crypto').randomBytes(32).toString('hex');
     return res.status(201).json({success:true,message:`Thank you. Your quotation enquiry #${result.lastInsertRowid} has been saved${notified?' and our team has been notified by email':'. Email notification is not configured or could not be delivered; the enquiry is safely available in the admin dashboard'}.`});

@@ -3,3 +3,4 @@ Allow: /
 
 Disallow: /admin/
 Disallow: /data/
+Sitemap: https://ultimatecontainerinc.com/sitemap.xml

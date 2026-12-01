@@ -57,7 +57,7 @@ Set these in `.env` using details from an SMTP provider you control:
 - `SMTP_USER`
 - `SMTP_PASSWORD`
 - `MAIL_FROM` (an address authorized by your SMTP provider)
-- `MAIL_TO` (defaults to `ultimatecontainersinc@gmail.com` if configured in `.env.example`)
+- `MAIL_TO` (defaults to `info@ultimatecontainerinc.com` in `.env.example`)
 
 Never commit or share `.env`. The website does not need SMTP to save enquiries locally.
 
@@ -68,5 +68,5 @@ The SQLite database is stored at `data/ultimate-containers.sqlite`; sessions are
 - This is a local-development package. Production deployment, HTTPS, SMTP delivery, external access and backup/restore procedures have not been verified here.
 - The old PHP implementation has been removed from the runnable package. The Node.js backend is the active backend.
 - The former MySQL schema is not used by this local version. A new SQLite database is initialized automatically. If an old live MySQL database ever contains real records, those records need a deliberate migration/export before switching systems; this ZIP does not silently migrate an external database.
-- Product images are illustrative catalogue imagery, not confirmation of live inventory.
+- The restored catalogue uses the original category and size images supplied in the archive. They are examples, not confirmation of live inventory or a specific unit's condition. General archive photos elsewhere show shipping operations and do not establish company ownership.
 - Keep Node.js dependencies updated and use a strong private administrator password.

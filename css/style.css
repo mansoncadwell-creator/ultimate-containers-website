@@ -1179,13 +1179,6 @@ img { max-width:100%; }
 .admin-footer-link:hover { opacity:1; color:#ffffff; text-decoration:underline; }
 
 
-/* Company photography slots: replace with the company's own approved photographs. */
-.company-photo-placeholder { min-height:230px; padding:1.25rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6rem; text-align:center; color:#0b1f3a; background:linear-gradient(135deg,#f4f7fb,#e6edf5); border:2px dashed #7b91aa; }
-.company-photo-placeholder span { color:#526174; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
-.company-photo-placeholder strong { max-width:26ch; font-size:1.05rem; }
-.img-rounded .company-photo-placeholder { min-height:320px; height:100%; border-radius:14px; }
-.media-feature-image .company-photo-placeholder { min-height:320px; height:100%; }
-@media(max-width:760px) { .photo-showcase-card .company-photo-placeholder { min-height:220px; } .media-feature-image .company-photo-placeholder { min-height:240px; } }
 .contact-info .configuration-note { color:var(--navy); }
 
 
@@ -1199,3 +1192,9 @@ img { max-width:100%; }
 body.cookie-banner-visible .floating-sms-button { bottom:calc(var(--cookie-banner-offset, 0px) + env(safe-area-inset-bottom, 0px)); }
 @media(max-width:760px) { .floating-sms-button { right:16px; bottom:calc(env(safe-area-inset-bottom, 0px) + 16px); width:50px; height:50px; } .floating-sms-button svg { width:23px; height:23px; } }
 @media(prefers-reduced-motion:reduce) { .floating-sms-button { transition:none; } }
+
+/* Contextual, keyboard-accessible FAQs on each public page */
+.section-faq .faq-list{max-width:900px;margin:0 auto}.section-faq .faq-summary{display:block;position:relative;list-style:none;cursor:pointer;padding:1.15rem 3rem 1.15rem 1.35rem;color:var(--blue);font-weight:700;line-height:1.45}.section-faq .faq-summary::-webkit-details-marker{display:none}.section-faq .faq-summary::after{content:"+";position:absolute;right:1.3rem;top:50%;transform:translateY(-50%);font-size:1.3rem}.section-faq details[open]>.faq-summary::after{content:"−"}.section-faq .faq-summary:hover{background:var(--off-white)}.section-faq .faq-summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}.section-faq .faq-answer{max-height:none;overflow:visible;transition:none}.section-faq details:not([open])>.faq-answer{display:none}.section-faq details[open]>.faq-answer{display:block}
+
+/* Matching WhatsApp shortcut beside the existing SMS action */
+.floating-whatsapp-button{position:fixed;z-index:9998;right:calc(clamp(16px,2.2vw,28px) + 66px);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:grid;place-items:center;width:54px;height:54px;border:1px solid rgba(255,255,255,.35);border-radius:50%;color:#fff;background:#25d366;box-shadow:0 8px 24px rgba(37,211,102,.3),0 2px 8px rgba(11,31,58,.18);text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}.floating-whatsapp-button:hover{color:#fff;background:#20bd5a;box-shadow:0 11px 28px rgba(37,211,102,.36),0 3px 10px rgba(11,31,58,.2);transform:translateY(-2px)}.floating-whatsapp-button:active{transform:scale(.94);box-shadow:0 4px 12px rgba(37,211,102,.28)}.floating-whatsapp-button:focus-visible{outline:3px solid #0b1f3a;outline-offset:3px}.floating-whatsapp-button svg{display:block;width:27px;height:27px;fill:currentColor}.floating-whatsapp-button svg path{fill:currentColor}body.cookie-banner-visible .floating-sms-button,body.cookie-banner-visible .floating-whatsapp-button{bottom:calc(var(--cookie-banner-offset,0px) + env(safe-area-inset-bottom,0px))}@media(max-width:760px){.floating-whatsapp-button{right:78px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:50px;height:50px}.floating-whatsapp-button svg{width:25px;height:25px}}@media(prefers-reduced-motion:reduce){.floating-whatsapp-button{transition:none}}

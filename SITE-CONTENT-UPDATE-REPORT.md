@@ -9,6 +9,7 @@ Updated: 30 November 2026
 - Added a two-question contextual FAQ to each of the 12 non-FAQ public pages; the main FAQ page retains its full FAQ list.
 - Added return-to-home links on the admin sign-in screen and signed-in dashboard.
 - Updated public email references and config/site.json to info@ultimatecontainerinc.com. Quote notification recipient defaults to this address.
+- Configured page canonicals, social URLs, sitemap.xml, robots.txt, and config/site.json for https://ultimatecontainerinc.com.
 - Kept the SMS button and Tawk.to integration, then added one green circular WhatsApp button to each of the 13 public pages. The WhatsApp link uses the number already configured in the project.
 
 ## Files changed in this update round

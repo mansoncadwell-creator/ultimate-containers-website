@@ -16,5 +16,13 @@
 
 - All form submissions used temporary test identities and an isolated SQLite database. No email was sent and no production records were accessed.
 - Consent preferences and chat-widget gating were also exercised with isolated script simulations. The tawk.to network was not contacted during testing. The `npm install` step was not rerun; the archive's bundled dependencies were used for local execution. SMTP delivery and production hosting, HTTPS, reverse proxy, backup/restore, and physical-device testing remain unverified.
-- The domain configurator was tested with a reserved `.test` host in a temporary copy; it was not run against the deliverable because the production domain was not supplied.
+- Configured the deliverable for https://ultimatecontainerinc.com. Verified all 13 canonical and Open Graph URLs, the sitemap page list, robots.txt sitemap address, and config/site.json domain value.
 - Policy text remains a company draft and has not been certified for any particular jurisdiction.
+
+## Follow-up checks after the content update
+
+- Rechecked all 13 public pages: each has exactly one SMS button pointing to `sms:+13262020106`, one WhatsApp button pointing to `https://wa.me/19715205164`, one Tawk loader, and one first-party analytics script. The 12 non-FAQ pages each have one contextual FAQ; the FAQ page keeps its full FAQ list.
+- Checked 542 local page and asset references, image alternative text, the company email, admin return-home links, the quote notification recipient fallback, and the Tawk hide callbacks. No missing local references, stale company email, or photo placeholders remain.
+- Confirmed the original archive catalogue image set contains 19 files, with matching images in all six category cards, six product-detail sections, and twelve size/type cards. All 18 JavaScript files passed `node --check`; all three JSON files parsed successfully.
+- In a local mobile-sized browser preview, the catalogue category image loaded, both floating contact buttons appeared side by side, and the delivery page exposed its truck image with no placeholder sentence. The SMS and WhatsApp buttons were not clicked, so no external messaging app was opened and no message was sent.
+- The local preview was static, so backend form delivery was not re-exercised in this follow-up. The earlier isolated server and browser checks above remain applicable. Tawk.to was not contacted during this visual check.
